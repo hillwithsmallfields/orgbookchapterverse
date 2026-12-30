@@ -464,10 +464,10 @@ def interlinear_chapters(versions, book_name, chapter_numbers):
 
 def interlinear_book_chapters(versions, book_names_chapter_numbers):
     """Return a structure representing the same chapters in several bible versions.
-    The result is a list of tuples of chapter numbers and chapter contents."""
-    return [(pair
-             # .split(' ')[1]
-             , interlinear_chapter(versions, *pair.split(' ')))
+
+    Each result pairs the original reference (e.g. '1 John 3') with its verses.
+    """
+    return [(pair, interlinear_chapter(versions, *pair.rsplit(' ', 1)))
             for pair in book_names_chapter_numbers]
 
 if __name__ == "__main__":
